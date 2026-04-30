@@ -11,6 +11,10 @@ inputs:
   config-path:
     description: 'Path to the config file in the repo (e.g. config/r_modelling_config.toml)'
     required: true
+  log-level:
+    description: 'Logging level for DataLinter (e.g., debug, info, warning, error)'
+    required: false
+    default: 'debug'
 
 outputs:
   result:
@@ -50,7 +54,7 @@ runs:
         DOCKER_CONTAINER_CODE_DIR="/tmp"
         DOCKER_CONTAINER_DATA_DIR="/_data"
         DOCKER_CONTAINER_CONFIG_DIR="/_config"
-        LOG_LEVEL="debug"
+        LOG_LEVEL="${{ inputs.log-level }}"
 
         REPO_DATA_DIR="${{ steps.split_paths.outputs.REPO_DATA_DIR }}"
         TARGET_DATA_FILE="${{ steps.split_paths.outputs.TARGET_DATA_FILE }}"
